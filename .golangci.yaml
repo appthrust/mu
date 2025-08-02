@@ -1,0 +1,45 @@
+version: "2"
+
+linters:
+  disable-all: true
+  enable:
+    - govet
+    - staticcheck
+    - revive
+    - errcheck
+    - unused
+    - gocyclo
+  disable:
+    - funlen
+    - wsl
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    gofmt:
+      simplify: true
+      rewrite-rules:
+        - pattern: 'interface{}'
+          replacement: 'any'
+        - pattern: 'a[b:len(a)]'
+          replacement: 'a[b:]'
+
+issues:
+  max-issues-per-linter: 0
+  exclude-use-default: false
+  exclude-rules:
+    - linters:
+        - staticcheck
+      text: "should have comment or be unexported"
+
+run:
+  timeout: 5m
+  concurrency: 4
+  tests: true
+  modules-download-mode: readonly
+
+output:
+  format: colored-line-number
+  sort-results: true

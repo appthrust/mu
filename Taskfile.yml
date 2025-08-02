@@ -1,0 +1,11 @@
+# https://taskfile.dev
+
+version: '3'
+
+tasks:
+  ci:
+    desc: Run continuous integration checks
+    cmds:
+      - go mod download
+      - go tool golangci-lint run
+      - go test -v -race ./...
